@@ -2,7 +2,9 @@ from flask import Flask, request, jsonify
 import requests, os
 
 app = Flask(__name__)
-
+@app.route("/")
+def home():
+    return "Hello from Railway!"
 # -------------------- Helper Functions -------------------- #
 def get_weather(city):
     api_key = os.environ.get("WEATHER_API_KEY")
